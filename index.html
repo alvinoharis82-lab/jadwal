@@ -1191,7 +1191,7 @@
 <div id="toasts" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"></script>
 <script>
 (function () {
   var KEY = "servis-motor-v1";
@@ -2038,6 +2038,11 @@
   }
   $("notifEmail").parentNode.hidden = !cloudOn();
   $("notifEmail").addEventListener("change", function () { state.notif.email = this.checked; commit(); });
+  if (/^https:\/\//.test(SUPA_URL) && !window.supabase) {
+    gate(true);
+    $("loginForm").addEventListener("submit", function (e) { e.preventDefault(); });
+    $("loginMsg").textContent = "Layanan login gagal dimuat. Periksa internet lalu muat ulang halaman.";
+  }
   if (cloudOn()) {
     sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
     gate(true);
