@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading")},4500);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jadwal Servis Motor</title>
-  <meta name="claude:search" content="Aplikasi pencatat jadwal servis motor. Isi kilometer odometer, lihat perawatan yang segera atau terlambat, atur pengingat ke bengkel, dan simpan riwayat serta biaya servis. Tampilan kaca dengan latar parallax dan skeleton loader, plus tema neon sunset ala Vice City." />
+  <meta name="claude:search" content="Aplikasi pencatat jadwal servis motor. Isi kilometer odometer, lihat perawatan yang segera atau terlambat, atur pengingat ke bengkel, dan simpan riwayat serta biaya servis. Tampilan kaca dengan latar parallax dan skeleton loader, tema neon sunset ala Vice City, riwayat perubahan data, ringkasan biaya, jenis perawatan, dan status pengingat." />
   <meta name="description" content="Catat jadwal perawatan, odometer, pengingat, dan riwayat servis motor." />
   <meta name="theme-color" content="#0e6b62" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap">
@@ -875,9 +875,45 @@
     :root[data-tema='minecraft'] .cluster { box-shadow: inset 3px 3px 0 #555, inset -3px -3px 0 #111, 4px 4px 0 rgba(0, 0, 0, .35); }
     :root[data-tema='minecraft'] .btn { background: #8b8b8b; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; border: 2px solid #000; box-shadow: inset 2px 2px 0 #c6c6c6, inset -2px -2px 0 #555; }
     :root[data-tema='minecraft'] .btn.primary { background: #3f9b1b; box-shadow: inset 2px 2px 0 #7fd24a, inset -2px -2px 0 #1f5a0a; }
+    /* Tema Embers & Sparks: bara api dan percikan naik */
+    :root[data-tema='embers'] {
+      color-scheme: dark;
+      --bg: #0d0706; --surface: #1a0e0a; --surface-2: #261410; --fg: #ffeede; --muted: #c9a591; --line: #4a2a1c;
+      --accent: #ff6a1f; --accent-fg: #1a0600; --accent-soft: #3d1a0c;
+      --good: #9be37a; --good-bg: #1c3016; --warn: #ffb020; --warn-bg: #3d2a0c; --bad: #ff4d3a; --bad-bg: #450f0a; --done: #c9a591; --done-bg: #261410;
+      --cluster-bg: #070303; --cluster-fg: #ffeede; --cluster-dim: #c9a591; --cluster-line: #5a301c; --cluster-field: #1c0e09; --lamp: #ff6a1f; --lamp-fg: #1a0600; --cluster-bad: #ff7a5a;
+      --glass-bg: rgba(26, 14, 10, .74); --glass-bg-2: rgba(50, 24, 14, .55); --glass-field: rgba(10, 4, 2, .55); --glass-border: rgba(255, 106, 31, .4); --glass-edge: rgba(255, 196, 107, .22);
+      --glass-shadow: 0 10px 34px rgba(255, 80, 20, .16); --glass-hi: linear-gradient(135deg, rgba(255, 196, 107, .07), rgba(0, 0, 0, 0) 45%);
+      --cluster-glass: rgba(7, 3, 3, .78); --scrim: rgba(8, 2, 0, .65);
+      --blob-1: rgba(255, 106, 31, .26); --blob-2: rgba(214, 43, 10, .24); --blob-3: rgba(255, 150, 40, .3); --blob-4: rgba(120, 20, 6, .35);
+      --bg-base: linear-gradient(180deg, #0b0605 0%, #190a06 55%, #4a1406 100%);
+      --grain-img: radial-gradient(circle at 12% 18%, #ffd37a 0 1.5px, transparent 2.5px), radial-gradient(circle at 63% 7%, #ff8a1f 0 1.2px, transparent 2.2px), radial-gradient(circle at 38% 52%, #ffb25a 0 1px, transparent 2px), radial-gradient(circle at 85% 70%, #ff5a1f 0 1.5px, transparent 2.5px), radial-gradient(circle at 24% 88%, #ffd37a 0 1px, transparent 2px), radial-gradient(circle at 92% 33%, #ff8a1f 0 1px, transparent 2px);
+      --grain-opacity: .6;
+      --font-display: 'Rajdhani', 'Arial Narrow', system-ui, sans-serif; --font-body: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    }
+    :root[data-tema='embers'] body::after { animation: embRise 16s linear infinite; }
+    @keyframes embRise { to { background-position: 0 -200px; } }
+    @media (prefers-reduced-motion: reduce) { :root[data-tema='embers'] body::after { animation: none; } }
+    :root[data-tema='embers'] body { font-size: 16px; font-weight: 500; }
+    :root[data-tema='embers'] h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(180deg, #ffd37a, #ff6a1f 55%, #d62b0a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(255, 90, 20, .55)); }
+    :root[data-tema='embers'] h2, :root[data-tema='embers'] h3 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+    :root[data-tema='embers'] .panel h2 { color: #ffb25a; text-shadow: 0 0 12px rgba(255, 106, 31, .6); font-size: 18px; }
+    :root[data-tema='embers'] .panel { border-color: rgba(255, 106, 31, .42); box-shadow: var(--glass-shadow), inset 0 -22px 34px -22px rgba(255, 80, 20, .28); }
+    :root[data-tema='embers'] .cluster { border-color: rgba(255, 150, 40, .5); box-shadow: 0 0 28px rgba(255, 80, 20, .22), inset 0 -26px 40px -24px rgba(255, 80, 20, .35); }
+    :root[data-tema='embers'] .btn.primary { background: linear-gradient(180deg, #ff9a2f, #e8330c); color: #fff; border-color: transparent; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 0 18px rgba(255, 90, 20, .5); }
   </style>
 </head>
 <body>
+
+<div id="loginGate" hidden style="position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:var(--bg-base,#0b1110)">
+  <form id="loginForm" class="panel" style="width:min(420px,100%)">
+    <h2>Masuk</h2>
+    <p class="fine">Masukkan email Anda. Kami kirim tautan masuk, tanpa password.</p>
+    <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="email"></div>
+    <button type="submit" class="btn primary" style="margin-top:12px">Kirim tautan masuk</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+</div>
 
 <div class="hero-bg" id="heroBg" aria-hidden="true">
   <div class="hb hb-far" data-k="0.5"></div>
@@ -892,6 +928,7 @@
       <span class="sub" id="tanggal"></span>
       <button type="button" class="btn small" id="palBtn" aria-haspopup="dialog">Cari <kbd class="kbd" id="palKbd">Ctrl K</kbd></button>
       <button type="button" class="btn small" id="profBtn">Profil</button>
+      <button type="button" class="btn small" id="logoutBtn" hidden>Keluar</button>
       <button type="button" class="btn small" id="tutBtn">Cara pakai</button>
       <button type="button" class="btn small" id="tampilanBtn" aria-expanded="false" aria-controls="tampilan">Tampilan</button>
       <button type="button" class="btn-icon-top report" id="repBtn" aria-label="Laporan: laporkan bug atau masalah" title="Laporkan masalah">!</button>
@@ -948,6 +985,7 @@
           <div class="field" style="flex-basis:200px"><label for="addNama">Nama</label><input id="addNama" type="text" maxlength="40" placeholder="Contoh: Ganti ban belakang"></div>
           <div class="field"><label for="addKm">Setiap (km)</label><input id="addKm" type="number" min="0" step="100" placeholder="0 = tanpa km"></div>
           <div class="field"><label for="addBulan">Setiap (bulan)</label><input id="addBulan" type="number" min="0" step="1" placeholder="0 = tanpa bulan"></div>
+          <div class="field"><label for="addJenis">Jenis</label><select id="addJenis"><option>Rutin</option><option>Ganti komponen</option><option>Perbaikan</option><option>Lainnya</option></select></div>
           <button type="submit" class="btn primary">Tambah</button>
         </form>
         <p class="msg" id="addMsg" role="alert"></p>
@@ -968,10 +1006,13 @@
         <p class="fine">Tombol kalender membuat file .ics berisi jadwal bengkel dan tanggal jatuh tempo perawatan, lengkap dengan alarm. Buka file itu di HP supaya kalender yang mengingatkan, walau browser tertutup. Perawatan yang hanya berbasis km tidak ikut. Buat ulang file setelah jadwal berubah.</p>
       </div>
 
+      <div class="block"><h3>Status pengingat</h3><ul class="jlist" id="stList"></ul></div>
+
       <div class="block">
         <h3>Notifikasi saat jadwal tiba</h3>
         <label class="toggle"><input type="checkbox" id="notifAktif"> Beri tahu saat perawatan atau jadwal tiba</label>
         <label class="toggle"><input type="checkbox" id="notifSuara"> Bunyikan nada</label>
+        <label class="toggle"><input type="checkbox" id="notifEmail"> Kirim juga ke email</label>
         <div id="permArea"></div>
         <p class="fine">Pengingat muncul dan berbunyi selama halaman ini terbuka. Setelah halaman ditutup, tidak ada notifikasi yang terkirim, jadi buka halaman ini sebelum berangkat.</p>
       </div>
@@ -1021,6 +1062,8 @@
       </div>
     </div>
     <p class="total" id="total"></p>
+    <div id="biayaSum"></div>
+    <details id="logBox"><summary>Riwayat perubahan data</summary><ul class="jlist" id="logList"></ul><button type="button" class="btn small" id="logClear">Hapus riwayat perubahan</button></details>
     <ul class="hist" id="hist"></ul>
     <div id="histMore" style="margin-top:12px"></div>
     <p class="fine" id="exportMsg" role="status"></p>
@@ -1148,6 +1191,7 @@
 <div id="toasts" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
 <script>
 (function () {
   var KEY = "servis-motor-v1";
@@ -1257,6 +1301,7 @@
     if (!Array.isArray(s.jadwal)) s.jadwal = [];
     if (!s.notif) s.notif = { aktif: true, suara: true };
     if (!s.notified) s.notified = {};
+    s.log = (Array.isArray(s.log) ? s.log : []).filter(function (l) { return l && typeof l.a === "string"; }).slice(0, 150);
     if (!s.settings) s.settings = { warnKm: 300, warnHari: 14 };
     if (typeof s.motor.odo !== "number") s.motor.odo = Number(s.motor.odo) || 0;
     if (!s.motor.nama) s.motor.nama = "Motor saya";
@@ -1265,10 +1310,10 @@
     var dateOk = function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")); };
     var num = function (v) { v = Number(v); return Number.isFinite(v) && v > 0 ? v : 0; };
     s.items = s.items.filter(function (it) { return it && typeof it === "object" && dateOk(it.lastDate); }).map(function (it, i) {
-      return { id: String(it.id || "i" + Date.now() + i), nama: String(it.nama || "Perawatan").slice(0, 40), intervalKm: num(it.intervalKm), intervalBulan: Math.round(num(it.intervalBulan)), lastKm: num(it.lastKm), lastDate: it.lastDate };
+      return { id: String(it.id || "i" + Date.now() + i), nama: String(it.nama || "Perawatan").slice(0, 40), intervalKm: num(it.intervalKm), intervalBulan: Math.round(num(it.intervalBulan)), lastKm: num(it.lastKm), lastDate: it.lastDate, jenis: String(it.jenis || "Rutin").slice(0, 20), rev: String(it.rev || "") };
     });
     s.riwayat = s.riwayat.filter(function (r) { return r && typeof r === "object" && dateOk(r.tanggal); }).map(function (r, i) {
-      return { id: String(r.id || "r" + Date.now() + i), itemId: r.itemId || "", nama: String(r.nama || "Perawatan"), tanggal: r.tanggal, km: num(r.km), biaya: num(r.biaya), catatan: String(r.catatan || "") };
+      return { id: String(r.id || "r" + Date.now() + i), itemId: r.itemId || "", nama: String(r.nama || "Perawatan"), tanggal: r.tanggal, km: num(r.km), biaya: num(r.biaya), jenis: String(r.jenis || ""), catatan: String(r.catatan || "") };
     });
     s.jadwal = s.jadwal.filter(function (j) { return j && typeof j === "object" && dateOk(j.tanggal); }).map(function (j, i) {
       return { id: String(j.id || "j" + Date.now() + i), judul: String(j.judul || "Jadwal").slice(0, 60), tanggal: j.tanggal, jam: /^\d{2}:\d{2}$/.test(String(j.jam || "")) ? j.jam : "08:00", ingat: +j.ingat || 0, catatan: String(j.catatan || ""), selesai: !!j.selesai };
@@ -1293,6 +1338,7 @@
 
   function persist() {
     state.sample = false;
+    cloudSave();
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
       setStoreNote("Data tersimpan di browser/perangkat ini. Buat cadangan JSON agar aman saat ganti perangkat atau browser.");
@@ -1434,7 +1480,7 @@
     var now = Date.now(), fresh = [], changed = false;
     sortedItems().forEach(function (x) {
       if (x.c.level === "ok") return;
-      var key = "m:" + x.it.id + ":" + x.it.lastDate + ":" + x.it.lastKm + ":" + x.c.level;
+      var key = "m:" + x.it.id + ":" + x.it.lastDate + ":" + x.it.lastKm + ":" + x.c.level + (x.c.level === "over" ? ":" + ymd(new Date()) : "");
       if (state.notified[key]) return;
       state.notified[key] = now; changed = true;
       fresh.push({ title: x.it.nama + (x.c.level === "over" ? " sudah jatuh tempo" : " mendekati jadwal"), body: describe(x.c), level: x.c.level });
@@ -1449,6 +1495,7 @@
       var when = nice(parse(j.tanggal)) + " pukul " + (j.jam || "08:00");
       fresh.push({ title: "Jadwal: " + j.judul, body: (now >= t ? "Waktunya sudah tiba, " : "Segera dimulai, ") + when + (j.catatan ? " · " + j.catatan : ""), level: now >= t ? "over" : "soon" });
     });
+    lastCheck = Date.now();
     if (changed) persist();
     if (fresh.length) announce(fresh);
     return fresh.length;
@@ -1563,7 +1610,7 @@
       var odoBefore = state.motor.odo, rid = "r" + Date.now();
       it.lastKm = km; it.lastDate = tgl;
       if (km > state.motor.odo) state.motor.odo = km;
-      state.riwayat.unshift({ id: rid, itemId: it.id, nama: it.nama, tanggal: tgl, km: km, biaya: isNaN(biaya) ? 0 : biaya, catatan: $("sv-cat-" + it.id).value.trim() });
+      state.riwayat.unshift({ id: rid, itemId: it.id, nama: it.nama, tanggal: tgl, km: km, biaya: isNaN(biaya) ? 0 : biaya, jenis: it.jenis || "Rutin", catatan: $("sv-cat-" + it.id).value.trim() });
       expanded = null; commit();
       notify("Servis \u201c" + it.nama + "\u201d dicatat di " + nf.format(km) + " km.");
       mark($("item-" + it.id)); mark($("hist-" + rid), true);
@@ -1684,13 +1731,14 @@
     renderTop(list); renderBanner(list); renderJadwal(); renderHistory(); renderPerm();
     if (!keepItems) renderItems(list);
     $("notifAktif").checked = !!state.notif.aktif;
+    $("notifEmail").checked = state.notif.email !== false;
     $("notifSuara").checked = !!state.notif.suara;
     $("sampleNote").hidden = !state.sample;
     var n = list.filter(function (x) { return x.c.level !== "ok"; }).length;
     document.title = (n ? "(" + n + ") " : "") + "Jadwal Servis Motor";
   }
 
-  function commit() { persist(); checkReminders(); render(); }
+  function commit() { trackChanges(); persist(); checkReminders(); render(); }
 
   /* ---------- Umpan balik visual ---------- */
   var rmQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -1867,6 +1915,151 @@
       say("File kalender dibuat: " + r.nJ + " jadwal bengkel dan " + r.nM + " jatuh tempo perawatan." + (r.nKm ? " " + r.nKm + " perawatan yang hanya berbasis km tidak ikut." : "") + " Buka file .ics untuk menambahkannya ke kalender.", false);
     });
   });
+  /* ---------- Riwayat perubahan, ringkasan biaya, status pengingat ---------- */
+  var snap = null, snapOf = null, lastCheck = 0;
+  function takeSnap() {
+    var m = {}, r = {}, j = {};
+    state.items.forEach(function (it) { m[it.id] = [it.nama, it.intervalKm, it.intervalBulan, it.lastKm, it.lastDate, it.jenis].join('|'); });
+    state.riwayat.forEach(function (x) { r[x.id] = x.nama + ' (' + rupiah(x.biaya || 0) + ')'; });
+    state.jadwal.forEach(function (x) { j[x.id] = [x.judul, x.tanggal, x.jam, x.selesai ? 1 : 0].join('|'); });
+    return { odo: state.motor.odo, nama: state.motor.nama, m: m, r: r, j: j };
+  }
+  function trackChanges() {
+    if (snapOf !== state) { snapOf = state; snap = takeSnap(); return; }
+    if (!Array.isArray(state.log)) state.log = [];
+    var n = takeSnap(), out = [], iso = new Date().toISOString();
+    function nm(s) { return s.split('|')[0]; }
+    if (n.odo !== snap.odo) out.push('Odometer: ' + nf.format(snap.odo) + ' → ' + nf.format(n.odo) + ' km');
+    if (n.nama !== snap.nama) out.push('Nama motor diubah: ' + n.nama);
+    state.items.forEach(function (it) {
+      if (!(it.id in snap.m)) { it.rev = iso; out.push('Perawatan ditambahkan: ' + it.nama); }
+      else if (snap.m[it.id] !== n.m[it.id]) { it.rev = iso; out.push('Perawatan diubah: ' + it.nama); }
+    });
+    Object.keys(snap.m).forEach(function (k) { if (!(k in n.m)) out.push('Perawatan dihapus: ' + nm(snap.m[k])); });
+    Object.keys(n.r).forEach(function (k) { if (!(k in snap.r)) out.push('Servis dicatat: ' + n.r[k]); });
+    Object.keys(snap.r).forEach(function (k) { if (!(k in n.r)) out.push('Catatan riwayat dihapus: ' + snap.r[k]); });
+    Object.keys(n.j).forEach(function (k) { if (!(k in snap.j)) out.push('Jadwal bengkel ditambahkan: ' + nm(n.j[k])); else if (n.j[k] !== snap.j[k]) out.push('Jadwal bengkel diubah: ' + nm(n.j[k])); });
+    Object.keys(snap.j).forEach(function (k) { if (!(k in n.j)) out.push('Jadwal bengkel dihapus: ' + nm(snap.j[k])); });
+    out.forEach(function (a) { state.log.unshift({ t: iso, a: a }); });
+    if (state.log.length > 150) state.log.length = 150;
+    snap = takeSnap();
+  }
+  function fmtT(iso) { var d = new Date(iso); return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function decorate() {
+    state.items.forEach(function (it) {
+      var li = $('item-' + it.id);
+      if (li && !li.querySelector('.xmeta')) li.appendChild(h('div', { 'class': 'fine xmeta', text: (it.jenis || 'Rutin') + ' · Revisi: ' + (it.rev ? fmtT(it.rev) : 'belum ada') }));
+    });
+    var late = 0; state.items.forEach(function (it) { if (compute(it).level !== 'ok') late++; });
+    document.title = (late ? '(' + late + ') ' : '') + 'Jadwal Servis Motor';
+  }
+  function renderBiaya() {
+    var box = $('biayaSum'); box.innerHTML = '';
+    if (!state.riwayat.length) return;
+    var yr = String(new Date().getFullYear()), tot = 0, thn = 0, byJ = {};
+    state.riwayat.forEach(function (r) {
+      var b = r.biaya || 0, it = state.items.filter(function (x) { return x.id === r.itemId; })[0], jn = r.jenis || (it && it.jenis) || 'Lainnya';
+      tot += b; if (r.tanggal.slice(0, 4) === yr) thn += b; byJ[jn] = (byJ[jn] || 0) + b;
+    });
+    var grid = h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0' });
+    [['Total biaya', tot], ['Tahun ini', thn], ['Rata-rata per servis', Math.round(tot / state.riwayat.length)]].forEach(function (c) {
+      grid.appendChild(h('div', { 'class': 'sheet' }, [h('div', { 'class': 'fine', text: c[0] }), h('b', { text: rupiah(c[1]) })]));
+    });
+    box.appendChild(grid);
+    Object.keys(byJ).sort(function (a, b) { return byJ[b] - byJ[a]; }).forEach(function (k) {
+      var pct = tot ? Math.round(byJ[k] * 100 / tot) : 0;
+      box.appendChild(h('div', { style: 'margin:6px 0' }, [
+        h('div', { style: 'display:flex;justify-content:space-between;gap:10px', 'class': 'fine' }, [h('span', { text: k }), h('span', { text: rupiah(byJ[k]) + ' · ' + pct + '%' })]),
+        h('div', { style: 'height:8px;background:var(--surface-2);border:1px solid var(--line)' }, [h('div', { style: 'height:100%;background:var(--accent);width:' + pct + '%' })])
+      ]));
+    });
+  }
+  function renderLog() {
+    var ul = $('logList'); ul.innerHTML = '';
+    var lg = Array.isArray(state.log) ? state.log : [];
+    if (!lg.length) ul.appendChild(h('li', { 'class': 'empty', text: 'Belum ada perubahan tercatat.' }));
+    lg.slice(0, 30).forEach(function (l) { ul.appendChild(h('li', {}, [h('span', { 'class': 'fine', text: fmtT(l.t) + ' · ' }), h('span', { text: l.a })])); });
+    $('logClear').hidden = !lg.length;
+  }
+  function renderStatus() {
+    var ul = $('stList'); ul.innerHTML = '';
+    function row(k, v, lv) { ul.appendChild(h('li', { style: 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap' }, [h('span', { text: k }), lv ? h('span', { 'class': 'pill ' + lv, text: v }) : h('b', { text: v })])); }
+    var permMap = { granted: 'Diizinkan', denied: 'Ditolak browser', 'default': 'Belum diminta' };
+    row('Pengingat', state.sample ? 'Data contoh, belum aktif' : (state.notif.aktif ? 'Aktif' : 'Nonaktif'));
+    row('Izin notifikasi', notifSupport() ? (permMap[notifPerm()] || '-') : 'Tidak didukung');
+    row('Pemeriksaan terakhir', lastCheck ? new Date(lastCheck).toLocaleTimeString('id-ID') : 'Belum ada');
+    var now = Date.now(), sent = 0;
+    Object.keys(state.notified).forEach(function (k) { if (now - state.notified[k] < 864e5) sent++; });
+    row('Terkirim 24 jam terakhir', String(sent));
+    var list = [];
+    state.items.forEach(function (it) {
+      var c = compute(it); if (c.level === 'ok') return;
+      var key = 'm:' + it.id + ':' + it.lastDate + ':' + it.lastKm + ':' + c.level + (c.level === 'over' ? ':' + ymd(new Date()) : '');
+      list.push([it.nama, state.notified[key] ? 'Terkirim ' + new Date(state.notified[key]).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : 'Menunggu', state.notified[key] ? 'ok' : 'soon']);
+    });
+    state.jadwal.forEach(function (j) {
+      if (j.selesai) return;
+      var t = jadwalTime(j).getTime(), ing = +j.ingat || 0, sentJ = state.notified['j:' + j.id + ':' + j.tanggal + ':' + j.jam + ':' + ing];
+      list.push(['Jadwal: ' + j.judul, sentJ ? 'Terkirim' : (now > t ? 'Terlewat' : 'Menunggu ' + fmtT(new Date(t - ing * 60000).toISOString())), sentJ ? 'ok' : (now > t ? 'over' : 'soon')]);
+    });
+    list.slice(0, 8).forEach(function (x) { row(x[0], x[1], x[2]); });
+    if (!list.length) row('Daftar pengingat', 'Tidak ada yang menunggu');
+  }
+  function refreshExtra() { decorate(); renderBiaya(); renderLog(); renderStatus(); }
+  $('logClear').addEventListener('click', function () { state.log = []; persist(); renderLog(); });
+  ['focus', 'online', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { checkReminders(); renderStatus(); }); });
+  setInterval(renderStatus, 15000);
+  trackChanges(); refreshExtra();
+  try { new MutationObserver(refreshExtra).observe($('counts'), { childList: true }); } catch (e) {}
+  /* ---------- Akun (Supabase): login email, sinkron data, pengingat email ---------- */
+  var SUPA_URL = "https://lnnnbckwfhbevbgrekkq.supabase.co", SUPA_KEY = "sb_publishable_mnZi5iZdhw1mjWuGPitC_g_Nq-nD7J5";
+  var sb = null, cloudUser = null, cloudTimer = 0, cloudReady = false;
+  function cloudOn() { return /^https:\/\//.test(SUPA_URL) && !!window.supabase; }
+  function gate(show) { $("loginGate").hidden = !show; $("wrapMain").style.visibility = show ? "hidden" : ""; }
+  function cloudSave() {
+    if (!sb || !cloudUser || !cloudReady) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(function () {
+      sb.from("servis_data").upsert({ user_id: cloudUser.id, email: cloudUser.email, data: state, updated_at: new Date().toISOString() })
+        .then(function (r) { if (r.error) say("Sinkron ke akun gagal. Coba lagi nanti.", true); });
+    }, 1200);
+  }
+  function cloudLoad() {
+    sb.from("servis_data").select("data").eq("user_id", cloudUser.id).maybeSingle().then(function (r) {
+      if (r.error) { say("Gagal memuat data akun. Data di perangkat tetap dipakai.", true); cloudReady = true; return; }
+      if (r.data && r.data.data && valid(r.data.data)) {
+        state = ensure(r.data.data); state.sample = false;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        trackChanges(); render();
+      }
+      cloudReady = true;
+      if (!(r.data && r.data.data)) cloudSave();
+    });
+  }
+  $("notifEmail").parentNode.hidden = !cloudOn();
+  $("notifEmail").addEventListener("change", function () { state.notif.email = this.checked; commit(); });
+  if (cloudOn()) {
+    sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+    gate(true);
+    $("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var em = $("loginEmail").value.trim(), m = $("loginMsg");
+      m.textContent = "Mengirim tautan masuk...";
+      sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
+        m.textContent = r.error ? "Gagal mengirim: " + r.error.message : "Tautan masuk dikirim ke " + em + ". Buka email Anda lalu klik tautannya.";
+      });
+    });
+    $("logoutBtn").addEventListener("click", function () {
+      sb.auth.signOut().then(function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
+    });
+    sb.auth.onAuthStateChange(function (ev, session) {
+      if (session && session.user) {
+        if (cloudUser && cloudUser.id === session.user.id) return;
+        cloudUser = session.user; gate(false); $("logoutBtn").hidden = false;
+        setTimeout(cloudLoad, 0);
+      } else if (ev === "SIGNED_OUT") { cloudUser = null; cloudReady = false; gate(true); }
+    });
+  }
   $("restoreBtn").addEventListener("click", function () { $("restoreFile").click(); });
   $("restoreFile").addEventListener("change", function () {
     var file = this.files && this.files[0]; if (!file) return;
@@ -1919,7 +2112,7 @@
     if (ik <= 0 && ib <= 0) { msg.textContent = "Isi interval km, interval bulan, atau keduanya."; return; }
     msg.textContent = "";
     var nid = "i" + Date.now();
-    state.items.push({ id: nid, nama: nama, intervalKm: ik, intervalBulan: ib, lastKm: state.motor.odo, lastDate: ymd(new Date()) });
+    state.items.push({ id: nid, nama: nama, intervalKm: ik, intervalBulan: ib, lastKm: state.motor.odo, lastDate: ymd(new Date()), jenis: $("addJenis").value, rev: new Date().toISOString() });
     $("addNama").value = ""; $("addKm").value = ""; $("addBulan").value = "";
     commit(); ack("addForm"); notify("Perawatan \u201c" + nama + "\u201d ditambahkan."); mark($("item-" + nid));
   });
@@ -1959,7 +2152,7 @@
 
   /* ---------- Pengaturan Tampilan & Setelan Pabrik ---------- */
   var UI_KEY = "servis-motor-ui";
-  var UI_TEMA = ["auto", "terang", "gelap", "vice", "cyber", "pixel", "minecraft"];
+  var UI_TEMA = ["auto", "terang", "gelap", "vice", "cyber", "pixel", "minecraft", "embers"];
   var UI_UKURAN = ["kecil", "normal", "besar", "sangat-besar"];
   var AKSEN = {
     teal:   { n: "Teal",   c: "#0e6b62" },
@@ -1982,7 +2175,7 @@
 
   function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) {} }
   function isDark() {
-    if (["gelap", "vice", "cyber", "pixel"].indexOf(ui.tema) >= 0) return true;
+    if (["gelap", "vice", "cyber", "pixel", "embers"].indexOf(ui.tema) >= 0) return true;
     if (ui.tema === "terang") return false;
     var ht = document.documentElement.getAttribute("data-theme");
     if (ht === "dark") return true;
@@ -1998,7 +2191,7 @@
     setAttr("data-kaca", ui.kaca ? null : "0");
     ["--accent", "--accent-fg", "--accent-soft"].forEach(function (p) { root.style.removeProperty(p); });
     var a = AKSEN[ui.aksen];
-    if (a && a.l && ["vice", "cyber", "pixel", "minecraft"].indexOf(ui.tema) < 0) {
+    if (a && a.l && ["vice", "cyber", "pixel", "minecraft", "embers"].indexOf(ui.tema) < 0) {
       var v = isDark() ? a.d : a.l;
       root.style.setProperty("--accent", v[0]);
       root.style.setProperty("--accent-fg", v[1]);
@@ -2026,7 +2219,7 @@
       });
       box.appendChild(h("div", { "class": "opt" }, [h("h3", { text: label }), g]));
     }
-    seg("Tema", "tema", [["auto", "Otomatis"], ["terang", "Terang"], ["gelap", "Gelap"], ["vice", "Vice"], ["cyber", "Cyberpunk"], ["pixel", "Pixel"], ["minecraft", "Minecraft"]]);
+    seg("Tema", "tema", [["auto", "Otomatis"], ["terang", "Terang"], ["gelap", "Gelap"], ["vice", "Vice"], ["cyber", "Cyberpunk"], ["pixel", "Pixel"], ["minecraft", "Minecraft"], ["embers", "Embers & Sparks"]]);
     seg("Warna aksen", "aksen", Object.keys(AKSEN).map(function (k) { return [k, AKSEN[k].n, AKSEN[k].c]; }));
     seg("Ukuran teks", "ukuran", [["kecil", "Kecil"], ["normal", "Normal"], ["besar", "Besar"], ["sangat-besar", "Sangat besar"]]);
     seg("Kerapatan", "padat", [["0", "Lega"], ["1", "Rapat"]]);
